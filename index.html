@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amani & Wanjiru | December 12, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#eee8e4;
+    --paper:#fffdfb;
+    --ink:#332a22;
+    --ink-soft:#6b5f52;
+    --rust:#b5573a;
+    --rust-deep:#9c4630;
+    --gold:#b8944f;
+    --green:#4a5a45;
+    --line:#e0d5c6;
+    --radius:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;}
+  .script{font-family:'Alex Brush',cursive;font-weight:400;line-height:1;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* Nav */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:150;
+    background:rgba(238,232,228,.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .nav-links{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;}
+  .nav-links a{
+    font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);padding:4px 2px;border-bottom:1px solid transparent;transition:.2s;
+  }
+  .nav-links a:hover{color:var(--rust);border-color:var(--rust);}
+  @media (max-width:800px){ .nav-links{gap:16px;font-size:10.5px;} }
+
+  /* Hero: full-bleed photo */
+  .hero{
+    position:relative;
+    height:92vh;
+    min-height:560px;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(51,42,34,.15) 0%, rgba(51,42,34,.35) 55%, rgba(51,42,34,.65) 100%);
+  }
+  .hero-content{
+    position:absolute;inset:0;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;color:#fff;padding:24px;
+  }
+  .hero-eyebrow{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    font-weight:600;margin-bottom:20px;color:#f3ede1;
+  }
+  .hero h1.script{
+    font-size:clamp(64px,12vw,148px);
+    color:#fff;
+    text-shadow:0 4px 24px rgba(0,0,0,.25);
+  }
+  .hero-sub{
+    font-size:16px;letter-spacing:.06em;margin:20px 0 30px;color:#f3ede1;
+    font-family:'Cormorant Garamond',serif;
+  }
+  .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .countdown div{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:var(--radius);
+    padding:14px 20px;min-width:78px;backdrop-filter:blur(2px);
+  }
+  .countdown .num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#fff;}
+  .countdown .lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e9e0d3;margin-top:3px;}
+  .scroll-cue{
+    position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;
+    color:#f3ede1;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+  }
+  .scroll-cue .line{width:1px;height:30px;background:rgba(255,255,255,.6);}
+
+  /* Home details strip (ceremony/reception summary, on the home page like the real site) */
+  .home-details{background:var(--paper);border-bottom:1px solid var(--line);padding:52px 0;}
+  .hd-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;text-align:center;}
+  .hd-grid > div{padding:0 24px;border-left:1px solid var(--line);}
+  .hd-grid > div:first-child{border-left:none;}
+  .hd-grid h4{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:10px;}
+  .hd-grid p{font-size:14.5px;color:var(--ink-soft);}
+  .hd-grid p b{color:var(--ink);font-weight:600;}
+  @media (max-width:720px){ .hd-grid{grid-template-columns:1fr;gap:26px;} .hd-grid > div{border-left:none;border-top:1px solid var(--line);padding-top:22px;} .hd-grid > div:first-child{border-top:none;padding-top:0;} }
+
+  /* Our story, folded into home */
+  .story-wrap{max-width:640px;margin:70px auto 0;text-align:center;}
+  .story-wrap .script{font-size:38px;color:var(--rust);margin-bottom:14px;}
+  .story-wrap p{color:var(--ink-soft);font-size:15px;}
+
+  /* Sections */
+  section{padding:88px 0;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 50px;}
+  .section-eyebrow{font-family:'Alex Brush',cursive;font-size:32px;color:var(--rust);margin-bottom:6px;}
+  .section-head h2{font-size:clamp(26px,4vw,36px);font-weight:500;letter-spacing:.01em;}
+  .section-head p{color:var(--ink-soft);margin-top:12px;font-size:14.5px;}
+  .alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  /* Photos of Us — editorial masonry-style grid */
+  .photo-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:10px;
+  }
+  .photo-grid img{width:100%;height:100%;object-fit:cover;border-radius:2px;}
+  .photo-grid .p1{grid-column:span 2;grid-row:span 2;}
+  .photo-grid .p2{grid-column:span 2;grid-row:span 1;}
+  .photo-grid .p3{grid-column:span 1;grid-row:span 1;}
+  .photo-grid .p4{grid-column:span 1;grid-row:span 1;}
+  .photo-grid .p5{grid-column:span 2;grid-row:span 1;}
+  .photo-grid .p6{grid-column:span 2;grid-row:span 2;}
+  .photo-grid .p7{grid-column:span 1;grid-row:span 1;}
+  .photo-grid .p8{grid-column:span 1;grid-row:span 1;}
+  @media (max-width:720px){
+    .photo-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;}
+    .photo-grid .p1,.photo-grid .p6{grid-column:span 2;grid-row:span 2;}
+  }
+  .gallery-credit{text-align:center;margin-top:30px;font-size:13.5px;color:var(--ink-soft);}
+  .gallery-credit b{color:var(--rust-deep);}
+
+  /* Event details */
+  .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media (max-width:720px){ .event-grid{grid-template-columns:1fr;} }
+  .event-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:36px;
+  }
+  .event-card .tag{
+    display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--rust);font-weight:700;margin-bottom:14px;
+  }
+  .event-card h3{font-size:26px;margin-bottom:10px;font-weight:500;}
+  .event-row{display:flex;gap:12px;margin-top:14px;font-size:14.5px;color:var(--ink-soft);}
+  .event-row .ic{width:18px;flex:none;color:var(--gold);font-weight:700;}
+
+  /* Wedding party */
+  .wp-head{text-align:center;max-width:520px;margin:0 auto 54px;}
+  .wp-head h2{
+    font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--rust-deep);margin-bottom:16px;
+  }
+  .wp-head p{font-size:14px;color:var(--ink-soft);line-height:1.7;}
+
+  .wp-side{
+    text-align:center;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+    margin:62px 0 34px;
+  }
+  section#party .wp-side:first-of-type{margin-top:0;}
+
+  .party-grid{
+    display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:38px;
+    max-width:640px;margin:0 auto;
+  }
+  .party-grid--pair{max-width:520px;}
+  .party-item{
+    text-align:center;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ink);
+  }
+  .party-item .name{font-weight:600;}
+  .party-item .dash{color:var(--gold);margin:0 8px;}
+  .party-item .role{color:var(--ink-soft);}
+  @media (max-width:640px){ .party-grid{grid-template-columns:1fr;row-gap:26px;} }
+
+  /* Dress code */
+  .dress-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;}
+  @media (max-width:800px){ .dress-grid{grid-template-columns:1fr;} }
+  .dress-copy h3{font-size:26px;font-weight:500;margin-bottom:14px;}
+  .dress-copy p{color:var(--ink-soft);font-size:14.5px;margin-bottom:18px;}
+  .palette{display:flex;gap:10px;margin-top:20px;}
+  .swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);}
+  .dress-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .dress-photos img{border-radius:2px;width:100%;height:280px;object-fit:cover;}
+  .dress-photos img:nth-child(2){margin-top:34px;}
+
+  /* Registry */
+  .gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media (max-width:720px){ .gift-grid{grid-template-columns:1fr;} }
+  .gift-card{background:var(--paper);border:1px solid var(--line);padding:34px;text-align:center;}
+  .gift-card h3{font-size:20px;margin-bottom:10px;font-weight:500;}
+  .gift-card p{color:var(--ink-soft);font-size:14px;}
+  .till{
+    margin-top:16px;background:var(--ivory);padding:14px;
+    font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.03em;
+  }
+
+  /* Travel */
+  .travel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:720px){ .travel-grid{grid-template-columns:1fr;} }
+  .travel-card{padding:28px;background:var(--ivory);border:1px solid var(--line);}
+  .travel-card h4{font-size:17px;margin-bottom:8px;color:var(--rust-deep);font-weight:500;}
+  .travel-card p{font-size:13.8px;color:var(--ink-soft);}
+
+  /* RSVP */
+  .rsvp-box{
+    max-width:560px;margin:0 auto;background:var(--paper);
+    border:1px solid var(--line);padding:40px;
+  }
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px;color:var(--ink-soft);}
+  .field input,.field select{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:2px;
+    background:var(--ivory);font-family:inherit;font-size:14.5px;color:var(--ink);
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--rust);}
+  .btn{
+    width:100%;padding:14px;border:none;border-radius:2px;
+    background:var(--rust);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    cursor:pointer;transition:.2s;
+  }
+  .btn:hover{background:var(--rust-deep);}
+  .rsvp-note{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px;}
+  #rsvp-success{display:none;text-align:center;padding:20px;color:var(--green);font-weight:600;font-size:15px;}
+
+  /* Q + A */
+  .faq{max-width:680px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;padding:20px 4px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;cursor:pointer;color:var(--ink);
+  }
+  .faq-q .plus{color:var(--rust);font-size:20px;transition:.2s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:14.5px;color:var(--ink-soft);}
+  .faq-a p{padding:0 4px 20px;}
+
+  /* Footer */
+  footer{background:var(--ink);color:#f3ede1;padding:70px 24px 44px;text-align:center;}
+  footer .script{font-size:44px;color:var(--gold);margin-bottom:12px;}
+  footer p.sub{color:#cfc4b3;font-size:14px;max-width:480px;margin:0 auto 30px;}
+  footer .contact{margin-top:8px;font-size:13px;color:#a99d8b;}
+  footer .contact a{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#photos">Photos of Us</a>
+      <a href="#party">Wedding Party</a>
+      <a href="#dresscode">Dress Code</a>
+      <a href="#qa">Q + A</a>
+      <a href="#travel">Travel</a>
+      <a href="#registry">Registry</a>
+      <a href="#rsvp">RSVP</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <img src="https://images.unsplash.com/photo-1646325311277-0c35409fdd57?q=80&w=1920&auto=format&fit=crop" alt="Amani and Wanjiru by the lake">
+  <div class="hero-content">
+    <div class="hero-eyebrow">We're Getting Married</div>
+    <h1 class="script">Amani &amp; Wanjiru</h1>
+    <p class="hero-sub">December 12, 2026 &nbsp;·&nbsp; Naivasha, Kenya</p>
+    <div class="countdown" id="countdown">
+      <div><div class="num" id="cd-days">--</div><div class="lbl">Days</div></div>
+      <div><div class="num" id="cd-hours">--</div><div class="lbl">Hours</div></div>
+      <div><div class="num" id="cd-mins">--</div><div class="lbl">Mins</div></div>
+      <div><div class="num" id="cd-secs">--</div><div class="lbl">Secs</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll<div class="line"></div></div>
+</header>
+
+<div class="home-details">
+  <div class="wrap">
+    <div class="hd-grid">
+      <div>
+        <h4>Ceremony</h4>
+        <p><b>4:00 PM</b><br>Lake Serenity Gardens<br>Naivasha</p>
+      </div>
+      <div>
+        <h4>Reception</h4>
+        <p><b>6:00 PM</b><br>The Garden Pavilion<br>Dinner, speeches &amp; dancing</p>
+      </div>
+      <div>
+        <h4>Dress Code</h4>
+        <p><b>Garden Formal</b><br>Earthy tones welcome<br>No white or ivory</p>
+      </div>
+    </div>
+    <div class="story-wrap">
+      <div class="script">Our Story</div>
+      <p>We met at a mutual friend's birthday in Kilimani in 2021, moved in together in 2024, and got engaged at sunrise over Hell's Gate this February. Thank you for being part of the next chapter — we can't wait to celebrate with you.</p>
+    </div>
+  </div>
+</div>
+
+<section id="photos" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">A Few Favorites</div>
+      <h2>Photos of Us</h2>
+      <p>Engagement shoot &amp; behind-the-scenes, ahead of the big day.</p>
+    </div>
+    <div class="photo-grid">
+      <img class="p1" src="https://images.unsplash.com/photo-1758810409620-f4961f7431e8?q=80&w=1200&auto=format&fit=crop" alt="Amani and Wanjiru at sunset">
+      <img class="p2" src="https://images.unsplash.com/photo-1718081003379-e879dcbbe438?q=80&w=1200&auto=format&fit=crop" alt="Flowers from the ceremony">
+      <img class="p3" src="https://images.unsplash.com/photo-1697059354929-731142fe2515?q=80&w=800&auto=format&fit=crop" alt="The rings">
+      <img class="p4" src="https://images.unsplash.com/photo-1699616040692-987a9be61635?q=80&w=800&auto=format&fit=crop" alt="The bridesmaids">
+      <img class="p5" src="https://images.unsplash.com/photo-1704455308461-1e18a7e11d28?q=80&w=1200&auto=format&fit=crop" alt="First dance">
+      <img class="p6" src="https://images.unsplash.com/photo-1559769732-3a943df124b0?q=80&w=1200&auto=format&fit=crop" alt="Amani and Wanjiru">
+      <img class="p7" src="https://images.unsplash.com/photo-1664646326840-c39bbf44c69f?q=80&w=800&auto=format&fit=crop" alt="The groomsmen">
+      <img class="p8" src="https://images.unsplash.com/photo-1556136412-3813d7367e4b?q=80&w=800&auto=format&fit=crop" alt="A guest at the celebration">
+    </div>
+    <p class="gallery-credit">Photography &amp; film by <b>LCM Media Solutions</b></p>
+  </div>
+</section>
+
+<section id="details">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Save The Details</div>
+      <h2>Event Details</h2>
+      <p>Everything guests need in one place — no more "what time again?" messages.</p>
+    </div>
+    <div class="event-grid">
+      <div class="event-card">
+        <span class="tag">Ceremony</span>
+        <h3>4:00 PM</h3>
+        <div class="event-row"><span class="ic">&#128205;</span> Lake Serenity Gardens, Naivasha</div>
+        <div class="event-row"><span class="ic">&#128100;</span> Officiant: Rev. J. Mwangi</div>
+        <div class="event-row"><span class="ic">&#9200;</span> Please be seated by 3:45 PM</div>
+      </div>
+      <div class="event-card">
+        <span class="tag">Reception</span>
+        <h3>6:00 PM</h3>
+        <div class="event-row"><span class="ic">&#128205;</span> The Garden Pavilion, same venue</div>
+        <div class="event-row"><span class="ic">&#127942;</span> Dinner, speeches &amp; dancing till late</div>
+        <div class="event-row"><span class="ic">&#127942;</span> Cash bar from 10 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="party" class="alt">
+  <div class="wrap">
+    <div class="wp-head">
+      <h2>Our Wedding Party</h2>
+      <p>We are so grateful to have these incredible people standing by our side as we celebrate this special day!</p>
+    </div>
+
+    <h3 class="wp-side">Bride's Side</h3>
+    <div class="party-grid">
+      <div class="party-item"><span class="name">Naliaka Kamau</span><span class="dash">&ndash;</span><span class="role">Maid of Honor</span></div>
+      <div class="party-item"><span class="name">Achieng Otieno</span><span class="dash">&ndash;</span><span class="role">Matron of Honor</span></div>
+      <div class="party-item"><span class="name">Faith Mwikali</span><span class="dash">&ndash;</span><span class="role">Bridesmaid</span></div>
+      <div class="party-item"><span class="name">Brenda Wanjala</span><span class="dash">&ndash;</span><span class="role">Bridesmaid</span></div>
+      <div class="party-item"><span class="name">Cynthia Njeri</span><span class="dash">&ndash;</span><span class="role">Bridesmaid</span></div>
+      <div class="party-item"><span class="name">Mercy Adhiambo</span><span class="dash">&ndash;</span><span class="role">Bridesmaid</span></div>
+    </div>
+
+    <h3 class="wp-side">Parents of the Bride</h3>
+    <div class="party-grid party-grid--pair">
+      <div class="party-item"><span class="name">Grace Kamau</span><span class="dash">&ndash;</span><span class="role">Mother of the Bride</span></div>
+      <div class="party-item"><span class="name">Peter Kamau</span><span class="dash">&ndash;</span><span class="role">Father of the Bride</span></div>
+    </div>
+
+    <h3 class="wp-side">Groom's Side</h3>
+    <div class="party-grid">
+      <div class="party-item"><span class="name">David Ochieng</span><span class="dash">&ndash;</span><span class="role">Best Man</span></div>
+      <div class="party-item"><span class="name">Brian Kiptoo</span><span class="dash">&ndash;</span><span class="role">Groomsman</span></div>
+      <div class="party-item"><span class="name">Samuel Kilonzo</span><span class="dash">&ndash;</span><span class="role">Groomsman</span></div>
+      <div class="party-item"><span class="name">Victor Mutua</span><span class="dash">&ndash;</span><span class="role">Groomsman</span></div>
+      <div class="party-item"><span class="name">Dennis Wafula</span><span class="dash">&ndash;</span><span class="role">Groomsman</span></div>
+      <div class="party-item"><span class="name">Elvis Muriithi</span><span class="dash">&ndash;</span><span class="role">Groomsman</span></div>
+    </div>
+
+    <h3 class="wp-side">Parents of the Groom</h3>
+    <div class="party-grid party-grid--pair">
+      <div class="party-item"><span class="name">Susan Otieno</span><span class="dash">&ndash;</span><span class="role">Mother of the Groom</span></div>
+      <div class="party-item"><span class="name">James Otieno</span><span class="dash">&ndash;</span><span class="role">Father of the Groom</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="dresscode">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">What To Wear</div>
+      <h2>Dress Code</h2>
+    </div>
+    <div class="dress-grid">
+      <div class="dress-copy">
+        <h3>Garden Formal</h3>
+        <p>Think elegant and earthy — think tailored suits, midi or floor-length dresses, and breathable fabrics for an outdoor evening by the lake.</p>
+        <p>We'd love for guests to lean into warm, natural tones — terracotta, olive, gold, and cream all welcome. Please avoid white or ivory, reserved for the bride.</p>
+        <div class="palette">
+          <div class="swatch" style="background:#b5573a"></div>
+          <div class="swatch" style="background:#b8944f"></div>
+          <div class="swatch" style="background:#4a5a45"></div>
+          <div class="swatch" style="background:#8a6f57"></div>
+          <div class="swatch" style="background:#eee8e4"></div>
+        </div>
+      </div>
+      <div class="dress-photos">
+        <img src="https://images.unsplash.com/photo-1656424692994-736ccef90d8e?q=80&w=900&auto=format&fit=crop" alt="Style inspiration — dresses">
+        <img src="https://images.unsplash.com/photo-1631131431211-4f768d89087d?q=80&w=900&auto=format&fit=crop" alt="Style inspiration — suits">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qa" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Good To Know</div>
+      <h2>Q + A</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">Are kids welcome? <span class="plus">+</span></button>
+        <div class="faq-a"><p>We love your little ones, but our reception is an adults-only evening — we hope this gives you a night off!</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I bring a plus-one? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Plus-ones are noted on your invitation. If you're unsure, just check with the RSVP field above or message us directly.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is parking available at the venue? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes, free guest parking is available on-site with attendants directing cars from 3:00 PM.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Who do I contact with questions? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Reach our wedding coordinator directly — contact details are on your invitation card.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="travel">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Getting There</div>
+      <h2>Travel &amp; Stay</h2>
+    </div>
+    <div class="travel-grid">
+      <div class="travel-card"><h4>From Nairobi</h4><p>~1h 30m drive via the A104. Shuttle departs Nairobi CBD at 1:00 PM — reply on the RSVP if you need a seat.</p></div>
+      <div class="travel-card"><h4>Where To Stay</h4><p>Rooms held at Lake Naivasha Sopa Resort &amp; Chester Hotel — mention "Amani &amp; Wanjiru Wedding" for our rate.</p></div>
+      <div class="travel-card"><h4>What To Pack</h4><p>Evenings by the lake get cool — bring a light jacket for the reception.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="registry" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">If You'd Like To</div>
+      <h2>Registry</h2>
+      <p>Your presence is the real gift — but if you insist:</p>
+    </div>
+    <div class="gift-grid">
+      <div class="gift-card">
+        <h3>M-Pesa Well-Wishes</h3>
+        <p>Contribute directly toward our honeymoon fund.</p>
+        <div class="till">Till Number: 000 000</div>
+      </div>
+      <div class="gift-card">
+        <h3>Home Registry</h3>
+        <p>A short list of things for our new home together.</p>
+        <div class="till">View Registry →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rsvp">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Kindly Respond By 1 Nov 2026</div>
+      <h2>RSVP</h2>
+    </div>
+    <div class="rsvp-box">
+      <form id="rsvp-form">
+        <div class="field"><label>Full Name</label><input type="text" placeholder="e.g. Grace Wambui" required></div>
+        <div class="field"><label>Will you attend?</label>
+          <select required>
+            <option value="">Select an option</option>
+            <option>Joyfully attending</option>
+            <option>Unable to attend</option>
+          </select>
+        </div>
+        <div class="field"><label>Number of guests</label><input type="number" min="1" max="4" value="1"></div>
+        <div class="field"><label>Dietary notes (optional)</label><input type="text" placeholder="e.g. vegetarian"></div>
+        <button type="submit" class="btn">Send RSVP</button>
+      </form>
+      <div id="rsvp-success">Thank you — your RSVP has been received! 🎉</div>
+      <p class="rsvp-note">We can't wait to celebrate with you.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="script">Amani &amp; Wanjiru</div>
+  <p class="sub">Thank you for celebrating this chapter of our story with us.</p>
+
+  <div class="contact">Photography, film &amp; this page by <a href="https://lcm-mediasolutions.co.ke" target="_blank" rel="noopener">LCM Media Solutions</a></div>
+</footer>
+
+<script>
+  // Countdown to 12 Dec 2026, 16:00 EAT
+  var target = new Date("2026-12-12T16:00:00+03:00").getTime();
+  function tick(){
+    var now = new Date().getTime();
+    var diff = target - now;
+    if(diff < 0) diff = 0;
+    var d = Math.floor(diff/(1000*60*60*24));
+    var h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    var m = Math.floor((diff%(1000*60*60))/(1000*60));
+    var s = Math.floor((diff%(1000*60))/1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-hours').textContent = h;
+    document.getElementById('cd-mins').textContent = m;
+    document.getElementById('cd-secs').textContent = s;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var ans = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(openItem){
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // RSVP demo submit
+  document.getElementById('rsvp-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('rsvp-success').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
